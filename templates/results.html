@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis Results - Medical Expert System</title>
+    <style>
+        :root {
+            --primary: #6366f1; --primary-dark: #4f46e5; --secondary: #06b6d4; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --dark: #0f172a; --gray-900: #1e293b; --gray-800: #334155; --gray-700: #475569; --gray-600: #64748b; --gray-500: #94a3b8; --gray-400: #cbd5e1; --gray-300: #e2e8f0; --gray-200: #f1f5f9; --gray-100: #f8fafc; --white: #ffffff;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--gray-100); color: var(--gray-900); line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--gray-200); color: var(--gray-800); }
+        .btn-secondary:hover { background: var(--gray-300); }
+        .alert { padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; display: flex; align-items: start; gap: 12px; border: 1px solid transparent; }
+        .alert-warning { background: #fffbeb; border-color: #f59e0b; color: #b45309; }
+        .alert-danger { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        .alert-info { background: #eff6ff; border-color: #60a5fa; color: #1e40af; }
+        .alert-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1; }
+        .alert-content { flex-grow: 1; }
+        .alert-content h4 { margin-top: 0; margin-bottom: 0.5rem; font-size: 1.125rem; }
+        .result-card { background: var(--white); border-radius: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); margin-bottom: 1.5rem; overflow: hidden; border-left: 5px solid var(--success); }
+        .result-card.contraindicated { border-left-color: var(--danger); }
+        .result-header { padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .result-header h3 { font-size: 1.5rem; margin: 0; color: var(--primary); }
+        .confidence-badge { background: var(--primary-dark); color: white; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 1.125rem; }
+        .result-body { padding: 0 2rem 2rem; }
+        .result-body h4 { color: var(--gray-800); margin-top: 1.5rem; margin-bottom: 1rem; border-bottom: 2px solid var(--gray-200); padding-bottom: 0.5rem; }
+        .treatment-box { background: var(--gray-100); border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem; }
+        .actions-section { text-align: center; margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; }
+        .patient-summary-card { background: var(--white); border-radius: 20px; padding: 2rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: var(--primary-dark); margin-bottom: 1rem;">Diagnosis Results</h1>
+
+        <div class="alert alert-warning">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+               <h4>Medical Disclaimer</h4>
+               <p>This diagnosis is for educational purposes only and not a substitute for professional medical advice. Always consult with a qualified healthcare provider.</p>
+            </div>
+       </div>
+
+        <div class="patient-summary-card">
+            <h2 style="color: var(--gray-800); margin-bottom: 1rem;">Patient Summary</h2>
+            <p><strong>Age:</strong> {{ patient_data.age }}</p>
+            <p><strong>Gender:</strong> {{ patient_data.gender|capitalize }}</p>
+            {% if patient_data.is_pregnant %}<p style="color: var(--danger);"><strong>Status: Pregnant</strong></p>{% endif %}
+            {% if patient_data.has_gastric %}<p><strong>History:</strong> Has Gastric Condition</p>{% endif %}
+            {% if patient_data.allergies %}<p><strong>Allergies:</strong> {{ patient_data.allergies|join(', ') }}</p>{% endif %}
+            <p><strong>Reported Symptoms:</strong> {{ patient_data.symptoms|join(', ') }}</p>
+        </div>
+
+        <h2>Differential Diagnosis</h2>
+        {% for diagnosis in diagnoses[:3] %}
+        <div class="result-card {% if not diagnosis.is_safe %}contraindicated{% endif %}">
+            <div class="result-header">
+                <h3>{{ diagnosis.condition }}</h3>
+                <div class="confidence-badge">{{ (diagnosis.match_score * 100)|int }}% Match</div>
+            </div>
+            <div class="result-body">
+                <p><strong>Matched Symptoms:</strong> {{ diagnosis.matched_symptoms|join(', ') }}</p>
+                {% if diagnosis.is_safe and diagnosis.treatment %}
+                    <h4>Recommended Treatment</h4>
+                    <div class="treatment-box">
+                        <p><strong>Medicine:</strong> {{ diagnosis.treatment.medicine }}</p>
+                        <p><strong>Dosage:</strong> {{ diagnosis.treatment.dosage }}</p>
+                        <p><strong>Advice:</strong> {{ diagnosis.treatment.advice }}</p>
+                    </div>
+                {% endif %}
+                {% if diagnosis.warnings %}
+                    <h4>Warnings & Contraindications</h4>
+                    <div class="alert alert-danger" style="margin-top: 1rem;">
+                        <ul style="margin:0; padding-left: 20px;">
+                            {% for warning in diagnosis.warnings %}<li>{{ warning }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="actions-section">
+            <button onclick="window.print()" class="btn btn-secondary">Print Report</button>
+            <a href="/patient" class="btn btn-primary">New Assessment</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,379 @@
+{
+  "version": "2.0",
+  "last_updated": "2024-12-01",
+  "disclaimer": "This system is for educational purposes only. Always consult a healthcare professional.",
+  "rules": [
+    {
+      "condition": "Common Cold",
+      "symptoms": ["cough", "sneezing", "runny nose", "sore throat", "mild fever"],
+      "severity": "mild",
+      "urgency": "routine",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Paracetamol",
+        "dosage": "Adults: 500-1000mg every 4-6 hours (max 4g/day), Children: 10-15mg/kg",
+        "duration": "3-5 days",
+        "advice": "Rest, stay hydrated, use saline nasal drops. Avoid antibiotics unless bacterial infection confirmed."
+      }
+    },
+    {
+      "condition": "Bacterial Sinusitis",
+      "symptoms": ["facial pain", "purulent nasal discharge", "fever", "headache"],
+      "severity": "moderate",
+      "urgency": "24-48 hours",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["Penicillin"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Amoxicillin",
+        "dosage": "500mg three times daily",
+        "duration": "7-10 days",
+        "advice": "Complete full course. Use steam inhalation, nasal saline irrigation."
+      }
+    },
+    {
+      "condition": "Hypertension",
+      "symptoms": ["headache", "dizziness", "high blood pressure", "palpitations", "fatigue"],
+      "severity": "moderate",
+      "urgency": "routine monitoring",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "contraindicated",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Amlodipine",
+        "dosage": "5-10mg once daily",
+        "duration": "Long-term",
+        "advice": "Monitor BP daily, reduce salt intake, exercise regularly, manage stress."
+      }
+    },
+    {
+      "condition": "Hypertension in Pregnancy",
+      "symptoms": ["headache", "dizziness", "high blood pressure", "swelling"],
+      "severity": "high",
+      "urgency": "immediate",
+      "age_group": "adult",
+      "gender": "female",
+      "pregnancy": "required",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Methyldopa",
+        "dosage": "250mg 2-3 times daily",
+        "duration": "As directed by physician",
+        "advice": "Close monitoring required. Watch for preeclampsia signs."
+      }
+    },
+    {
+      "condition": "Type 2 Diabetes",
+      "symptoms": ["increased thirst", "frequent urination", "fatigue", "blurred vision", "slow healing"],
+      "severity": "chronic",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "contraindicated",
+      "allergy": ["none"],
+      "gastric": "caution",
+      "treatment": {
+        "medicine": "Metformin",
+        "dosage": "500mg twice daily with meals",
+        "duration": "Long-term",
+        "advice": "Monitor blood sugar, follow diabetic diet, regular exercise, annual eye/foot exams."
+      }
+    },
+    {
+      "condition": "Asthma",
+      "symptoms": ["shortness of breath", "wheezing", "chest tightness", "cough", "difficulty breathing"],
+      "severity": "variable",
+      "urgency": "immediate if severe",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Salbutamol inhaler",
+        "dosage": "100-200mcg (1-2 puffs) as needed, max 8 puffs/day",
+        "duration": "As needed",
+        "advice": "Use spacer device, rinse mouth after use, identify triggers, have action plan."
+      }
+    },
+    {
+      "condition": "GERD/Peptic Ulcer",
+      "symptoms": ["heartburn", "abdominal pain", "bloating", "gastric discomfort", "acid reflux"],
+      "severity": "moderate",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "caution",
+      "allergy": ["none"],
+      "gastric": "primary indication",
+      "treatment": {
+        "medicine": "Omeprazole",
+        "dosage": "20-40mg once daily before breakfast",
+        "duration": "4-8 weeks",
+        "advice": "Avoid trigger foods, elevate bed head, small frequent meals, no late eating."
+      }
+    },
+    {
+      "condition": "Allergic Rhinitis",
+      "symptoms": ["sneezing", "itchy nose", "watery eyes", "nasal congestion", "postnasal drip"],
+      "severity": "mild",
+      "urgency": "routine",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["Cetirizine"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Cetirizine",
+        "dosage": "10mg once daily",
+        "duration": "During allergy season",
+        "advice": "Avoid allergens, use HEPA filters, shower after outdoor exposure."
+      }
+    },
+    {
+      "condition": "Urinary Tract Infection",
+      "symptoms": ["painful urination", "frequent urination", "urgency", "lower abdominal pain", "cloudy urine"],
+      "severity": "moderate",
+      "urgency": "24 hours",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "caution",
+      "allergy": ["Fluoroquinolones"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Nitrofurantoin",
+        "dosage": "100mg twice daily with food",
+        "duration": "5-7 days",
+        "advice": "Increase water intake, complete full course, avoid holding urine."
+      }
+    },
+    {
+      "condition": "Anxiety Disorder",
+      "symptoms": ["anxiety", "restlessness", "palpitations", "sweating", "worry"],
+      "severity": "variable",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "contraindicated",
+      "allergy": ["Benzodiazepines"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Sertraline",
+        "dosage": "50mg once daily",
+        "duration": "Long-term",
+        "advice": "Combine with therapy, practice relaxation techniques, regular exercise."
+      }
+    },
+    {
+      "condition": "Acute Gastroenteritis",
+      "symptoms": ["diarrhea", "vomiting", "abdominal cramps", "nausea", "dehydration"],
+      "severity": "moderate",
+      "urgency": "immediate if severe dehydration",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["none"],
+      "gastric": "primary indication",
+      "treatment": {
+        "medicine": "ORS (Oral Rehydration Solution)",
+        "dosage": "200-400ml after each loose stool",
+        "duration": "Until diarrhea stops",
+        "advice": "BRAT diet, probiotics, avoid dairy, seek help if blood in stool."
+      }
+    },
+    {
+      "condition": "Migraine",
+      "symptoms": ["severe headache", "nausea", "light sensitivity", "aura", "vomiting"],
+      "severity": "moderate to severe",
+      "urgency": "as needed",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "contraindicated",
+      "allergy": ["NSAIDs"],
+      "gastric": "contraindicated",
+      "treatment": {
+        "medicine": "Sumatriptan",
+        "dosage": "50-100mg at onset",
+        "duration": "As needed, max 200mg/day",
+        "advice": "Dark quiet room, identify triggers, maintain sleep schedule."
+      }
+    },
+    {
+      "condition": "Iron Deficiency Anemia",
+      "symptoms": ["fatigue", "weakness", "pale skin", "shortness of breath", "dizziness"],
+      "severity": "moderate",
+      "urgency": "routine",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["none"],
+      "gastric": "caution",
+      "treatment": {
+        "medicine": "Ferrous Sulfate",
+        "dosage": "325mg once daily",
+        "duration": "3-6 months",
+        "advice": "Take with vitamin C, avoid with tea/coffee, may cause constipation."
+      }
+    },
+    {
+      "condition": "Hypothyroidism",
+      "symptoms": ["fatigue", "weight gain", "cold intolerance", "dry skin", "constipation"],
+      "severity": "chronic",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Levothyroxine",
+        "dosage": "Start 25-50mcg daily, adjust based on TSH",
+        "duration": "Lifelong",
+        "advice": "Take on empty stomach, regular monitoring, consistent brand."
+      }
+    },
+    {
+      "condition": "Osteoarthritis",
+      "symptoms": ["joint pain", "stiffness", "swelling", "reduced mobility", "crepitus"],
+      "severity": "chronic",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "contraindicated",
+      "allergy": ["NSAIDs"],
+      "gastric": "contraindicated",
+      "treatment": {
+        "medicine": "Acetaminophen",
+        "dosage": "500-1000mg every 6 hours",
+        "duration": "As needed",
+        "advice": "Weight management, physiotherapy, hot/cold therapy, joint protection."
+      }
+    },
+    {
+      "condition": "Eczema/Atopic Dermatitis",
+      "symptoms": ["itchy skin", "rash", "dry skin", "redness", "skin inflammation"],
+      "severity": "mild to moderate",
+      "urgency": "routine",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "caution",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Hydrocortisone 1% cream",
+        "dosage": "Apply thin layer twice daily",
+        "duration": "7-14 days",
+        "advice": "Moisturize regularly, avoid triggers, lukewarm baths, cotton clothing."
+      }
+    },
+    {
+      "condition": "Acute Bronchitis",
+      "symptoms": ["persistent cough", "chest discomfort", "mucus production", "fatigue", "mild fever"],
+      "severity": "moderate",
+      "urgency": "routine",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["Codeine"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Dextromethorphan",
+        "dosage": "10-20mg every 4 hours",
+        "duration": "5-7 days",
+        "advice": "Rest, fluids, humidifier, avoid irritants, no smoking."
+      }
+    },
+    {
+      "condition": "Hyperlipidemia",
+      "symptoms": ["no symptoms", "detected by blood test", "family history"],
+      "severity": "chronic",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "any",
+      "pregnancy": "contraindicated",
+      "allergy": ["Statins"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Atorvastatin",
+        "dosage": "10-20mg once daily",
+        "duration": "Long-term",
+        "advice": "Low cholesterol diet, exercise, weight management, regular monitoring."
+      }
+    },
+    {
+      "condition": "Pregnancy-related Nausea",
+      "symptoms": ["nausea", "vomiting", "morning sickness", "food aversion"],
+      "severity": "mild to moderate",
+      "urgency": "routine",
+      "age_group": "adult",
+      "gender": "female",
+      "pregnancy": "required",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Pyridoxine (Vitamin B6)",
+        "dosage": "10-25mg three times daily",
+        "duration": "First trimester",
+        "advice": "Small frequent meals, ginger tea, avoid triggers, stay hydrated."
+      }
+    },
+    {
+      "condition": "Constipation",
+      "symptoms": ["infrequent bowel movements", "hard stools", "straining", "bloating", "abdominal discomfort"],
+      "severity": "mild",
+      "urgency": "routine",
+      "age_group": "any",
+      "gender": "any",
+      "pregnancy": "safe",
+      "allergy": ["none"],
+      "gastric": "safe",
+      "treatment": {
+        "medicine": "Lactulose",
+        "dosage": "15-30ml once or twice daily",
+        "duration": "Until regular",
+        "advice": "Increase fiber, water intake, exercise, establish routine."
+      }
+    }
+  ],
+  "drug_interactions": {
+    "Warfarin": {
+      "interacts_with": ["Aspirin", "Ibuprofen", "Amoxicillin", "Metronidazole"],
+      "severity": "high",
+      "advice": "Monitor INR closely"
+    },
+    "Metformin": {
+      "interacts_with": ["Alcohol", "Contrast dye", "Cimetidine"],
+      "severity": "moderate",
+      "advice": "May increase risk of lactic acidosis"
+    },
+    "Amlodipine": {
+      "interacts_with": ["Simvastatin", "Grapefruit juice"],
+      "severity": "moderate",
+      "advice": "May increase statin levels"
+    },
+    "SSRIs": {
+      "interacts_with": ["NSAIDs", "Warfarin", "Tramadol"],
+      "severity": "moderate",
+      "advice": "Increased bleeding risk"
+    }
+  },
+  "emergency_symptoms": [
+    "chest pain",
+    "difficulty breathing",
+    "severe bleeding",
+    "loss of consciousness",
+    "severe allergic reaction",
+    "stroke symptoms",
+    "severe abdominal pain",
+    "suicidal thoughts"
+  ]
+}

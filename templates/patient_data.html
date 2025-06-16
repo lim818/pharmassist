@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Assessment - Medical Expert System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        :root {
+            --primary: #6366f1; --primary-dark: #4f46e5; --secondary: #06b6d4; --success: #10b981; --warning: #f59e0b; --danger: #ef4444; --dark: #0f172a; --gray-900: #1e293b; --gray-800: #334155; --gray-700: #475569; --gray-600: #64748b; --gray-500: #94a3b8; --gray-400: #cbd5e1; --gray-300: #e2e8f0; --gray-200: #f1f5f9; --gray-100: #f8fafc; --white: #ffffff;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--gray-100); color: var(--gray-900); line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary { background: var(--gray-200); color: var(--gray-800); }
+        .btn-secondary:hover { background: var(--gray-300); }
+        .btn-success { background: var(--success); color: var(--white); }
+        .btn-success:hover { background: #059669; }
+        .diagnosis-form { background: var(--white); border-radius: 24px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08); overflow: hidden; margin-top: 2rem; }
+        .form-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 2rem; text-align: center; }
+        .form-header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .form-body { padding: 3rem; }
+        .form-section h3 { font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--gray-900); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--gray-700); }
+        .form-input { width: 100%; padding: 12px 16px; border: 2px solid var(--gray-300); border-radius: 12px; font-size: 1rem; transition: all 0.3s ease; background: var(--gray-50); }
+        .form-input:focus { outline: none; border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+        .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+        .checkbox-item { position: relative; }
+        .checkbox-item input[type="checkbox"] { position: absolute; opacity: 0; cursor: pointer; }
+        .checkbox-label { display: flex; align-items: center; padding: 12px 16px; background: var(--gray-100); border: 2px solid var(--gray-300); border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-weight: 500; color: var(--gray-700); }
+        .checkbox-item input[type="checkbox"]:checked + .checkbox-label { background: var(--primary); color: white; border-color: var(--primary); }
+        .checkbox-label:hover { background: var(--gray-200); }
+        .form-actions { display: flex; justify-content: space-between; margin-top: 2rem; }
+        h4.symptom-category { margin: 2rem 0 1rem; color: var(--gray-800); border-bottom: 2px solid var(--gray-200); padding-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="diagnosis-form">
+            <div class="form-header">
+                <h1>Patient Assessment (Legacy)</h1>
+                <p>This form is for legacy access. For the best experience, please <a href="/" style="color:white; text-decoration:underline;">use the main diagnosis page</a>.</p>
+            </div>
+            <div class="form-body">
+                <form method="POST">
+                    <!-- Patient Information -->
+                    <div class="form-section">
+                        <h3>Patient Information</h3>
+                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                             <div class="form-group">
+                                <label for="age" class="form-label">Age *</label>
+                                <input type="number" id="age" name="age" class="form-input" min="0" max="150" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender" class="form-label">Gender *</label>
+                                <select id="gender" name="gender" class="form-input" required>
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                         </div>
+                         <div class="checkbox-grid">
+                            <div class="checkbox-item"><input type="checkbox" name="pregnant" value="yes" id="pregnantCheck"><label for="pregnantCheck" class="checkbox-label">Currently pregnant</label></div>
+                            <div class="checkbox-item"><input type="checkbox" name="gastric" value="yes" id="gastricCheck"><label for="gastricCheck" class="checkbox-label">Has gastric conditions</label></div>
+                         </div>
+                    </div>
+                    
+                    <!-- Medical History -->
+                    <div class="form-section">
+                        <h3>Medical History</h3>
+                         <div class="form-group">
+                            <label class="form-label">Known Allergies</label>
+                            <div class="checkbox-grid">
+                                <div class="checkbox-item"><input type="checkbox" id="allergy1" name="allergies" value="Penicillin"><label for="allergy1" class="checkbox-label">Penicillin</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="allergy3" name="allergies" value="Aspirin"><label for="allergy3" class="checkbox-label">Aspirin</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="allergy4" name="allergies" value="NSAIDs"><label for="allergy4" class="checkbox-label">NSAIDs</label></div>
+                                <div class="checkbox-item"><input type="checkbox" id="allergy5" name="allergies" value="Cetirizine"><label for="allergy5" class="checkbox-label">Cetirizine</label></div>
+                            </div>
+                            <input type="text" name="allergies" class="form-input" style="margin-top:1rem;" placeholder="Other allergies (comma-separated)">
+                        </div>
+                    </div>
+
+                    <!-- Symptoms -->
+                    <div class="form-section">
+                        <h3>Current Symptoms</h3>
+                        <h4 class="symptom-category">Respiratory</h4>
+                        <div class="checkbox-grid"><div class="checkbox-item"><input type="checkbox" id="cough" name="symptoms" value="cough"><label for="cough" class="checkbox-label">Cough</label></div><div class="checkbox-item"><input type="checkbox" id="shortness" name="symptoms" value="shortness of breath"><label for="shortness" class="checkbox-label">Shortness of breath</label></div></div>
+                        <h4 class="symptom-category">General</h4>
+                        <div class="checkbox-grid"><div class="checkbox-item"><input type="checkbox" id="fever" name="symptoms" value="fever"><label for="fever" class="checkbox-label">Fever</label></div><div class="checkbox-item"><input type="checkbox" id="fatigue" name="symptoms" value="fatigue"><label for="fatigue" class="checkbox-label">Fatigue</label></div></div>
+                        <h4 class="symptom-category">Neurological</h4>
+                        <div class="checkbox-grid"><div class="checkbox-item"><input type="checkbox" id="headache" name="symptoms" value="headache"><label for="headache" class="checkbox-label">Headache</label></div><div class="checkbox-item"><input type="checkbox" id="dizziness" name="symptoms" value="dizziness"><label for="dizziness" class="checkbox-label">Dizziness</label></div></div>
+                        <h4 class="symptom-category">Gastrointestinal</h4>
+                        <div class="checkbox-grid"><div class="checkbox-item"><input type="checkbox" id="nausea" name="symptoms" value="nausea"><label for="nausea" class="checkbox-label">Nausea</label></div><div class="checkbox-item"><input type="checkbox" id="vomiting" name="symptoms" value="vomiting"><label for="vomiting" class="checkbox-label">Vomiting</label></div><div class="checkbox-item"><input type="checkbox" id="diarrhea" name="symptoms" value="diarrhea"><label for="diarrhea" class="checkbox-label">Diarrhea</label></div></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="/" class="btn btn-secondary">Back to Home</a>
+                        <button type="submit" class="btn btn-success">Get Diagnosis</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
