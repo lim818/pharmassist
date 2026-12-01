@@ -1,12 +1,16 @@
 from flask import Flask, render_template, request, jsonify, session
 from flask_cors import CORS
 from inference_engine import InferenceEngine
-import json
 from datetime import datetime
 import os
+from pathlib import Path
+from secrets import token_hex
+
+from dotenv import load_dotenv
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'medical-expert-system-2024')
+load_dotenv(Path(__file__).with_name('.env'))
+app.secret_key = os.getenv('FLASK_SECRET_KEY') or token_hex(32)
 CORS(app)
 
 # Initialize inference engine
@@ -194,4 +198,4 @@ def internal_error(error):
     return jsonify({'error': 'Internal server error'}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(port=5000)
