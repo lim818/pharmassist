@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PharmAssist - Professional Pharmaceutical Diagnosis System</title>
+    <title>PharmAssist | Rule-Based Prototype</title>
     <style>
         * {
             margin: 0;
@@ -573,7 +573,7 @@
                 PharmAssist
             </a>
             <div class="nav-links">
-                <span style="color: var(--gray-600); font-size: 0.875rem;">Professional Medical Diagnosis System</span>
+                <span style="color: var(--gray-600); font-size: 0.875rem;">Educational prototype</span>
             </div>
         </div>
     </nav>
@@ -581,14 +581,14 @@
     <!-- Hero Section -->
     <section class="hero" id="heroSection">
         <div class="hero-content">
-            <h1>Pharmaceutical Diagnosis System</h1>
-            <p>Get intelligent pharmaceutical recommendations based on your symptoms and medical history</p>
+            <h1>PharmAssist</h1>
+            <p>Explore how a rule engine compares a fictional case against a sample knowledge base.</p>
             <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
                 <button class="btn btn-primary" onclick="startDiagnosis()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
                         <path d="M11 11V5H13V11H19V13H13V19H11V13H5V11H11Z"/>
                     </svg>
-                    Start Diagnosis
+                    Start example
                 </button>
             </div>
         </div>
@@ -604,8 +604,8 @@
                         <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z"/>
                     </svg>
                 </div>
-                <h3>Personalized Analysis</h3>
-                <p>Our system considers your age, gender, pregnancy status, and medical history for accurate recommendations</p>
+                <h3>Structured inputs</h3>
+                <p>Walk through three steps to build a synthetic case.</p>
             </div>
             
             <div class="feature-card fade-in">
@@ -614,8 +614,8 @@
                         <path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15M9 5C9 6.10457 9.89543 7 11 7H13C14.1046 7 15 6.10457 15 5M9 5C9 3.89543 9.89543 3 11 3H13C14.1046 3 15 3.89543 15 5M12 12H15M12 16H15M9 12H9.01M9 16H9.01"/>
                     </svg>
                 </div>
-                <h3>Comprehensive Safety Checks</h3>
-                <p>Automatically screens for drug allergies, contraindications, and potential interactions</p>
+                <h3>Knowledge base</h3>
+                <p>See how the engine applies checks defined in the sample rules.</p>
             </div>
             
             <div class="feature-card fade-in">
@@ -624,8 +624,8 @@
                         <path d="M12 8V12L15 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"/>
                     </svg>
                 </div>
-                <h3>Instant Results</h3>
-                <p>Get detailed diagnosis and treatment recommendations in seconds with confidence scores</p>
+                <h3>Ranked matches</h3>
+                <p>Review the matched rules and their scores.</p>
             </div>
         </div>
     </section>
@@ -634,8 +634,8 @@
     <section class="container hidden" id="diagnosisSection">
         <div class="diagnosis-form">
             <div class="form-header">
-                <h2>Patient Assessment</h2>
-                <p>Please provide accurate information for the best recommendations</p>
+                <h2>Example case</h2>
+                <p>Enter fictional details only. This prototype is for educational use.</p>
             </div>
             
             <div class="form-body">
@@ -944,7 +944,7 @@
                                 <p>This diagnosis is for educational purposes only and is not a substitute for professional medical advice. Consult a healthcare provider for any health concerns.</p>
                              </div>
                         </div>
-                        <h2>Differential Diagnosis</h2>
+                        <h2>Rule matches</h2>
                 `;
 
                 data.diagnosis.forEach(diag => {

@@ -1,5 +1,6 @@
 import json
 from datetime import datetime
+from pathlib import Path
 
 class InferenceEngine:
     def __init__(self):
@@ -7,7 +8,7 @@ class InferenceEngine:
         
     def load_kb(self):
         """Load knowledge base from JSON file"""
-        with open('knowledge_base.json', 'r') as file:
+        with Path(__file__).with_name('knowledge_base.json').open(encoding='utf-8') as file:
             return json.load(file)
     
     def calculate_match_score(self, rule, symptoms_reported):
